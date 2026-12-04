@@ -66,3 +66,44 @@ En ajoutant, une 4e voie, il est beaucoup plus difficile d'avoir des bouchons. O
 ## Partie 2: SUMO
 
 SUMO version : 1.28.0 
+Scénario BadHerfeld
+### Exercice 1:
+
+Si on compte 600 steps à 0.5s, on fait une simulation de 300s. Un compteur de tours n'est pas la bonne solution car ça dépend de la durée d'un tour. Il faut 1200 tours à 0.5s/t pour avoir la même simulation que 600 steps à 1s/t
+
+### Exercice 2:
+
+Pour nos tests, on commence à 0 jusqu'à 25000, on obtiens 2200 départs mais que 21 arrivées en utilisant respectivement "getDepartedIDList" et "getArrivedIDList". On suppose que les véhicules qui s'arrêtent ne sont pas forcément considéré comme arrivés, mais en pause. Une arrivée est peut être après un aller-retour.
+
+### Exercice 3:
+
+On a suivi une voiture (all_all_5409), et avec le "show parameter" on a pu voir qu'elle était partie à 15648 et arrivée à 15855 dans "stop info".
+On a pu vérifier qu'on ne voit pas le compteur d'arrivées augmenter à 15855:
+
+```
+t=15852.0s ; departs=0 ; arrivees=0 ; vehicles=7
+t=15853.0s ; departs=0 ; arrivees=0 ; vehicles=7
+t=15854.0s ; departs=0 ; arrivees=0 ; vehicles=7
+t=15855.0s ; departs=0 ; arrivees=0 ; vehicles=7
+t=15856.0s ; departs=0 ; arrivees=0 ; vehicles=7
+t=15857.0s ; departs=0 ; arrivees=0 ; vehicles=7
+```
+
+
+### Exercice 4:
+
+Comme getWaitingTime() se reset quand le véhicule redémarre, on enregistre constamment sa valeur dans une variable, et quand le véhicule roule, on ajoute cette valeur au cumul de waiting time, et on reset cette variable.
+
+```python
+if tracking_id in vehicules:
+  speed = traci.vehicle.getSpeed(tracking_id)
+  if speed < 0.1:
+    tracking_dt += dt;
+    waiting_time = traci.vehicle.getWaitingTime(tracking_id)
+  else:
+    total_waiting_time += waiting_time
+    waiting_time = 0
+print(f"\t{tracking_id}: v={speed:.2f}m/s={speed*3.6:.2f}km/h ; dt={tracking_dt} ; total_waiting_time={total_waiting_time}")
+```
+
+Le résultat dans tracking_dt et total_waiting_time est le même après que le véhicule redémarre, sauf quand le véhicule s'arrête pour de bon à sa place de parking où le tracking_dt continue d'augmenter (car il est pas en train d'attendre).
