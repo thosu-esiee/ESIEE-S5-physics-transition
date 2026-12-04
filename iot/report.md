@@ -54,3 +54,15 @@ Modifier la vitesse maximale ne permet pas efficacement de débloquer un bouchon
 En augmentant l'accélération, il devient difficile de créer un bouchon, et s'il y a déjà un bouchon, avec 2m/s^2, on remarque que le traffic est fluide même s'il reste en dessous de 30km/h. Avec une meilleur accélération, il y a toujours des bouchons, mais il n'y a presque plus de file d'attente sur la bretelle.
 
 Avec le time gap, quand on le met trop bas, les véhicules à l'entrée se rentre dedans et se stack entre eux. Ce n'est pas très réaliste, dans la vraie vie, ce serait plus un accident.
+
+### 6
+
+En ajoutant, une 4e voie, il est beaucoup plus difficile d'avoir des bouchons. On peut essayer d'augmenter le nombre de véhicules par heure pour voir quand est-ce qu'un bouchon se créer avec 4 voies. On remarque qu'à partir de 800 veh/h, des bouchons se créer (assez difficilement, parfois il faut 11 minutes pour que le bouchon se créer)
+
+### Bilan 
+
+...
+
+## Partie 2: SUMO
+
+SUMO version : 1.28.0 
